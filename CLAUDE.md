@@ -1,5 +1,7 @@
 # Notes for AI assistants working in this repo
 
+- **MOST IMPORTANT drawing rule (creator's, Dec 2026): everything drawn must look hand-drawn, never like maths shapes.** Read `.claude/skills/hand-drawn-toon/SKILL.md` before drawing or animating anything. Load `inkline.js` in the renderer and route character, prop and scenery outlines through `Inkline.canvas(ctx)`: wobbly pressure lines, line boil, poses on twos, off-register fills, warm ink, paper grain, real contours. Cast designs stay the same.
+
 - Episodes live in `episodes/<name>/episode.txt` (format: FORMAT.md). Writing a new video means writing that file. Prefer the generic `stage`, `chat`, `sign`, `levelup`, `problem` and `review` scenes over adding new code.
 - Pipeline: `make_timeline.py` → `out/<name>.json` → `render.py` (Playwright + canvas → ffmpeg) + `audio.py` (numpy synth) → `build.sh` writes aligned stems to `out/<name>/`: video (with and without captions, no audio), music.wav, sfx.wav (all SFX on one full-length track), mix.wav, captions.srt, markers.csv, preview.mp4. Stems must stay exactly the timeline length; build.sh checks this.
 - Before a full render, check `python3 render.py out/<name>.json out/stills --stills t1,t2,...` and look at the frames. Captions sit at y≈1335 (69%), so keep faces above that.
